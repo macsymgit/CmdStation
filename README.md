@@ -2,7 +2,7 @@
 
 A desktop app for starting, stopping, and monitoring long-running terminal commands — dev servers, build watchers, background scripts — all in one window.
 
-This is a full rewrite of the original [Electron version](https://github.com/supnate/command-pad) in **Tauri 2** (Rust backend + WebView frontend). It is smaller, faster to start, and ships signed native installers for macOS and Windows.
+This is a full rewrite of the original [Electron version](https://github.com/supnate/command-pad) in **Tauri 2** (Rust backend + WebView frontend). It is smaller, faster to start, and ships native installers for macOS and Windows.
 
 ## Features
 
@@ -76,6 +76,10 @@ Download the latest installer from [Releases](https://github.com/macsymgit/CmdSt
 | macOS (Intel) | `CmdStation_x.x.x_x64.dmg` |
 | Windows | `CmdStation_x.x.x_x64-setup.exe` |
 
+The installers aren't code-signed yet, so Windows or macOS may show a security warning. Updates are signed, and the app checks the signature before it installs one.
+
+**Upgrading from 1.1.0 or earlier:** download and install the latest version by hand, because in-app updates don't work in those versions.
+
 ## Development
 
 ### Prerequisites
@@ -91,7 +95,7 @@ pnpm install
 pnpm tauri dev
 ```
 
-Vite dev server starts on `:1420` with HMR; Tauri window opens automatically.
+Vite dev server starts on `:5173` with HMR; Tauri window opens automatically.
 
 ### Tests
 
@@ -135,9 +139,11 @@ Outputs: `src-tauri/target/release/bundle/nsis/*.exe` (Windows) or `bundle/dmg/*
 
 ### Release CI
 
-Push a `v*` tag. GitHub Actions (`.github/workflows/release.yml`) builds signed installers for macOS arm64/x64 and Windows x64 and creates a draft release in this repo. The updater reads `latest.json` from the latest published release. Users get the update once you publish the draft.
+1. Set the new version in `package.json`, `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml`, then run `cargo update --workspace --manifest-path src-tauri/Cargo.toml` to update `Cargo.lock`. Merge the change into `main`.
+2. Tag the merged commit with the same version (for example `v1.2.3`) and push the tag. GitHub Actions (`.github/workflows/release.yml`) builds installers for macOS arm64/x64 and Windows x64 and creates a draft release in this repo.
+3. Test the draft's installers, add release notes and publish it as the latest release. The updater reads `latest.json` from there, so users get the update only once you publish.
 
-Required repository secrets: `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`, `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID`.
+Required repository secrets: `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. They sign the updates, not the installers. Apple code signing is off; to turn it on, add the `APPLE_*` secrets listed in `release.yml` and uncomment those lines.
 
 After running `pnpm tauri signer generate`, copy the public key output into `plugins.updater.pubkey` in `src-tauri/tauri.conf.json`, and store the private key in `.env` (see [Production build](#production-build)).
 
