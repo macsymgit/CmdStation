@@ -4,10 +4,8 @@ on:
   push:
     tags: ["v*"]
 
-# Releases go to the public CmdStation-releases repo via RELEASES_TOKEN, so the
-# updater can download them without a login. This repo is only read.
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -46,7 +44,7 @@ jobs:
 
       - uses: tauri-apps/tauri-action@v0
         env:
-          GITHUB_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
           # APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
@@ -56,10 +54,6 @@ jobs:
           # APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
           # APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         with:
-          owner: macsymgit
-          repo: CmdStation-releases
-          # This repo's commit SHA does not exist there, so tag its main branch.
-          releaseCommitish: main
           tagName: ${{ github.ref_name }}
           releaseName: "CmdStation ${{ github.ref_name }}"
           releaseDraft: true
