@@ -68,7 +68,7 @@ Notes:
 
 ## Install
 
-Download the latest installer from [Releases](https://github.com/macsymgit/CmdStation-releases/releases):
+Download the latest installer from [Releases](https://github.com/macsymgit/CmdStation/releases):
 
 | Platform | File |
 |----------|------|
@@ -135,9 +135,9 @@ Outputs: `src-tauri/target/release/bundle/nsis/*.exe` (Windows) or `bundle/dmg/*
 
 ### Release CI
 
-Push a `v*` tag. GitHub Actions (`.github/workflows/release.yml`) builds signed installers for macOS arm64/x64 and Windows x64 and creates a draft release in the public [CmdStation-releases](https://github.com/macsymgit/CmdStation-releases) repo. The updater reads `latest.json` from there. Users get the update once you publish the draft.
+Push a `v*` tag. GitHub Actions (`.github/workflows/release.yml`) builds signed installers for macOS arm64/x64 and Windows x64 and creates a draft release in this repo. The updater reads `latest.json` from the latest published release. Users get the update once you publish the draft.
 
-Required repository secrets: `RELEASES_TOKEN` (a fine-grained token with Contents read/write on `CmdStation-releases` only), `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`, `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID`.
+Required repository secrets: `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`, `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID`.
 
 After running `pnpm tauri signer generate`, copy the public key output into `plugins.updater.pubkey` in `src-tauri/tauri.conf.json`, and store the private key in `.env` (see [Production build](#production-build)).
 
