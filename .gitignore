@@ -1,0 +1,35 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+*.tsbuildinfo
+src/.tmp/
+src-tauri/target/
+
+# Machine-specific MSVC toolchain paths (VS version/install location differs
+# per machine); rustup/cargo find MSVC on their own without this on a normal
+# setup. Keep any local override here untracked.
+.cargo/config.toml
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+.superpowers
+.env
